@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Legendary Cards</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 class="title">Legendary Cards</h1>
+
+<!-- Видео -->
+<div class="video-container">
+    <video controls class="main-video">
+        <source src="{{ url_for('static', filename='videos/video.mp4') }}" type="video/mp4">
+    </video>
+</div>
+
+<!-- Галерея -->
+<div class="gallery">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina2.jpg') }}">
+<h3>Рожающий Свин</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina3.jpg') }}">
+<h3>Сонный Свин</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina4.jpg') }}">
+<h3>Индус Свин</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina5.jpg') }}">
+<h3>Мертвый Свин</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina6.jpg') }}">
+<h3>Картина 6</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina7.jpg') }}">
+<h3>Закатун Крыса</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kartina8.jpg') }}">
+<h3>Кишмиш Свин</h3>
+</div>
+
+</div>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal">
+<span class="close">&times;</span>
+<img class="modal-content" id="modal-img">
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modal-img");
+const images = document.querySelectorAll(".card img");
+const closeBtn = document.querySelector(".close");
+
+images.forEach(img=>{
+    img.onclick = ()=>{
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+    }
+});
+
+closeBtn.onclick = ()=> modal.style.display="none";
+
+modal.onclick = (e)=>{
+    if(e.target === modal){
+        modal.style.display="none";
+    }
+}
+</script>
+
+</body>
+</html>
